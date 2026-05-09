@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montefiore Plaza Marketplace | Shamor & Mahnoor</title>
+  <meta name="description" content="A visually engaging Montefiore Plaza website focused on food, markets, culture, community, and economic opportunity." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --navy: #061a35;
+      --blue: #123c69;
+      --sky: #dff2ff;
+      --gold: #f9c74f;
+      --orange: #f9844a;
+      --red: #f94144;
+      --green: #43aa8b;
+      --purple: #7b2cbf;
+      --cream: #fff7e6;
+      --white: #ffffff;
+      --ink: #102033;
+      --muted: #5d6b7a;
+      --shadow: 0 16px 38px rgba(0,0,0,0.24);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--navy);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 18px;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      z-index: 9999;
+    }
+    .skip-link:focus { top: 12px; }
+
+    header {
+      color: var(--white);
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      padding: 90px 22px;
+      background:
+        linear-gradient(90deg, rgba(6,26,53,0.96), rgba(18,60,105,0.78), rgba(6,26,53,0.9)),
+        url('images/after-plan-render.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero {
+      width: min(1200px, 100%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .logo span {
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 0 7px rgba(249,199,79,0.18);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+      line-height: 0.93;
+      letter-spacing: -0.07em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: #eaf6ff;
+      margin-bottom: 24px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 900;
+      display: inline-block;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.72);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .quick-stat {
+      background: rgba(255,255,255,0.13);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .quick-stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .quick-stat span { color: #eef7ff; font-size: 0.95rem; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(6,26,53,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    nav ul {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 10px 14px;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 850;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover, nav a:focus {
+      background: var(--gold);
+      color: var(--navy);
+      outline: none;
+    }
+
+    main {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 38px 20px 70px;
+    }
+
+    section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 42px);
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.55);
+    }
+
+    .dark-section {
+      background: linear-gradient(135deg, #081f3f, #123c69);
+      color: var(--white);
+    }
+
+    .dark-section p, .dark-section li { color: #e9f5ff; }
+    .dark-section h2, .dark-section h3 { color: var(--white); }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--orange);
+      text-transform: uppercase;
+      font-size: 0.83rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      color: var(--blue);
+      font-size: 1.3rem;
+    }
+
+    .lead {
+      max-width: 900px;
+      color: #344054;
+      font-size: 1.12rem;
+    }
+    .dark-section .lead { color: #eaf6ff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #f8fbff;
+      border: 1px solid #d7e2ef;
+      border-top: 7px solid var(--green);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 18px rgba(6,26,53,0.08);
+    }
+    .card:nth-child(2n) { border-top-color: var(--gold); }
+    .card:nth-child(3n) { border-top-color: var(--orange); }
+    .card:nth-child(4n) { border-top-color: var(--purple); }
+    .card:nth-child(5n) { border-top-color: var(--red); }
+
+    .highlight {
+      background: #fff3cf;
+      border-left: 8px solid var(--gold);
+      color: var(--navy);
+      padding: 18px;
+      border-radius: 16px;
+      margin: 18px 0;
+      font-weight: 750;
+    }
+
+    /* Image slider */
+    .slider-wrap {
+      margin-top: 24px;
+      background: #031326;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .ba-slider {
+      position: relative;
+      height: min(62vh, 560px);
+      min-height: 360px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #00111f;
+    }
+
+    .ba-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-divider {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      background: var(--gold);
+      z-index: 5;
+    }
+    .ba-handle {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px; height: 60px;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--navy);
+      border: 4px solid var(--white);
+      border-radius: 50%;
+      z-index: 6;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    }
+    .ba-label {
+      position: absolute;
+      top: 15px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(6,26,53,0.88);
+      color: white;
+      font-weight: 900;
+      z-index: 7;
+    }
+    .ba-label.left { left: 15px; }
+    .ba-label.right { right: 15px; }
+    .ba-range { width: 100%; margin-top: 16px; accent-color: var(--gold); }
+
+    /* Food slider */
+    .food-slider {
+      position: relative;
+      margin-top: 22px;
+    }
+
+    .food-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(255px, 31%);
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 10px 4px 18px;
+      scrollbar-color: var(--gold) var(--sky);
+    }
+
+    .food-card {
+      scroll-snap-align: start;
+      background: var(--cream);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(249,199,79,0.8);
+      box-shadow: 0 10px 22px rgba(6,26,53,0.14);
+      min-height: 100%;
+    }
+
+    .food-img {
+      height: 150px;
+      display: grid;
+      place-items: center;
+      font-size: 4.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+    }
+
+    .food-body { padding: 18px; }
+    .food-body h3 { margin-top: 0; color: var(--navy); }
+    .price { font-weight: 900; color: var(--green); font-size: 1.2rem; }
+    .tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 5px 9px;
+      margin: 4px 4px 4px 0;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .market-card {
+      background: linear-gradient(135deg, #ffffff, #eef7ff);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #d6e4f2;
+      border-left: 8px solid var(--orange);
+      box-shadow: 0 9px 18px rgba(6,26,53,0.08);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      margin: 18px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    caption {
+      caption-side: top;
+      text-align: left;
+      color: var(--navy);
+      font-weight: 900;
+      padding-bottom: 8px;
+      font-size: 1.2rem;
+    }
+    th, td {
+      border: 1px solid #d4deea;
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--navy); color: var(--white); }
+    tr:nth-child(even) td { background: #f2f7fd; }
+
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid #d7e2ef;
+      border-radius: 20px;
+      padding: 22px;
+      margin: 20px 0;
+      box-shadow: 0 10px 22px rgba(6,26,53,0.10);
+    }
+    .chart-note {
+      background: #fff3cf;
+      border-left: 7px solid var(--gold);
+      padding: 13px;
+      border-radius: 13px;
+      margin-top: 12px;
+      color: var(--navy);
+      font-weight: 750;
+      font-size: 0.95rem;
+    }
+
+    details {
+      background: #f8fbff;
+      border: 1px solid #d7e2ef;
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin: 12px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 1.08rem;
+    }
+
+    footer {
+      background: #030f20;
+      color: var(--white);
+      text-align: center;
+      padding: 34px 20px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: 1fr; }
+      nav { position: static; }
+      .food-track { grid-auto-columns: minmax(250px, 84%); }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="hero">
+      <div>
+        <div class="logo"><span></span> MONTEFIORE PLAZA MARKETPLACE</div>
+        <h1>Eat. Gather. Invest. Belong.</h1>
+        <p>
+          A new visual website concept by Shamor and Mahnoor showing how Montefiore Plaza can become a culturally diverse food, market, business, and community destination in Harlem.
+        </p>
+        <div class="button-row">
+          <a class="btn" href="#food">Explore Food</a>
+          <a class="btn secondary" href="#markets">View Markets</a>
+          <a class="btn secondary" href="#financials">Financial Plan</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2 style="color:white;font-size:2rem;">Pitch Snapshot</h2>
+        <div class="quick-grid">
+          <div class="quick-stat"><strong>Food</strong><span>Culturally diverse vendor menu</span></div>
+          <div class="quick-stat"><strong>Markets</strong><span>Weekend and seasonal business spaces</span></div>
+          <div class="quick-stat"><strong>Wi-Fi</strong><span>Digital access and QR ordering</span></div>
+          <div class="quick-stat"><strong>All Ages</strong><span>Families, teens, adults, and seniors</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#slider">Before/After</a></li>
+      <li><a href="#food">Food Slider</a></li>
+      <li><a href="#markets">Markets</a></li>
+      <li><a href="#financials">Financials</a></li>
+      <li><a href="#graphs">Graphs</a></li>
+      <li><a href="#investors">Investors</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section id="overview">
+      <span class="eyebrow">1. Website Purpose</span>
+      <h2>A More Visual Pitch for Food, Culture, and Local Business</h2>
+      <p class="lead">
+        This version of the website focuses on the economic and cultural side of the Montefiore Plaza redesign. The goal is to attract government officials, investors, small business owners, and community members by showing how food vendors, public markets, and cultural events can turn the plaza into a daily destination instead of only a pass-through space.
+      </p>
+      <div class="highlight">
+        Important note: Menu prices, vendor names, and revenue projections are sample planning models for a class presentation. They are not official contracts, guaranteed profits, or confirmed business partnerships.
+      </div>
+    </section>
+
+    <section id="slider" class="dark-section">
+      <span class="eyebrow">2. Visual Transformation</span>
+      <h2>Before and After Slider</h2>
+      <p class="lead">Drag the slider to compare the current plaza image with the upgraded marketplace vision.</p>
+
+      <div class="slider-wrap">
+        <div class="ba-slider">
+          <img src="images/before-montefiore.jpg" alt="Current Montefiore Plaza before the proposed market redesign" />
+          <img class="ba-after" id="baAfter" src="images/after-plan-render.jpg" alt="Proposed Montefiore Plaza redesign with greenery, food kiosks, public art, lighting, and community spaces" />
+          <span class="ba-label left">Before</span>
+          <span class="ba-label right">After</span>
+          <div class="ba-divider" id="baDivider"></div>
+          <div class="ba-handle" id="baHandle">↔</div>
+        </div>
+        <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Move slider to compare before and after images" />
+      </div>
+    </section>
+
+    <section id="food">
+      <span class="eyebrow">3. Food Slider</span>
+      <h2>Culturally Diverse Food Vendor Menu</h2>
+      <p class="lead">
+        This food slider is designed like a modern fast-food menu board, but the options are culturally diverse and community-centered. The goal is to show how food can increase foot traffic, support small businesses, and make the plaza more active throughout the day.
+      </p>
+
+      <div class="food-slider" aria-label="Scrollable food vendor menu">
+        <div class="food-track">
+          <article class="food-card">
+            <div class="food-img" aria-hidden="true">🥯</div>
+            <div class="food-body">
+              <h3>Harlem Breakfast Stop</h3>
+              <p>Bagels, fruit cups, oatmeal, tea, and coffee for morning commuters and students.</p>
+              <p class="price">Sample: $3–$8</p>
+              <span class="tag">Morning</span><span class="tag">Affordable</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-img" aria-hidden="true">🍗</div>
+            <div class="food-body">
+              <h3>Soul Food Bowl</h3>
+              <p>Chicken, rice, greens, vegetables, and comfort-food inspired bowls from local vendors.</p>
+              <p class="price">Sample: $9–$14</p>
+              <span class="tag">Harlem Culture</span><span class="tag">Lunch</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-img" aria-hidden="true">🌮</div>
+            <div class="food-body">
+              <h3>Latin Street Eats</h3>
+              <p>Tacos, empanadas, rice bowls, plantains, and fresh juices.</p>
+              <p class="price">Sample: $4–$13</p>
+              <span class="tag">Latino Food</span><span class="tag">Street Food</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-img" aria-hidden="true">🥙</div>
+            <div class="food-body">
+              <h3>Mediterranean Corner</h3>
+              <p>Falafel, halal bowls, wraps, hummus, salads, and vegetarian options.</p>
+              <p class="price">Sample: $8–$13</p>
+              <span class="tag">Halal Options</span><span class="tag">Vegetarian</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-img" aria-hidden="true">🍜</div>
+            <div class="food-body">
+              <h3>Asian Noodle & Rice Bar</h3>
+              <p>Noodle bowls, dumplings, rice dishes, and tea drinks from rotating vendors.</p>
+              <p class="price">Sample: $7–$14</p>
+              <span class="tag">Asian Cuisine</span><span class="tag">Rotating Vendor</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-img" aria-hidden="true">🥗</div>
+            <div class="food-body">
+              <h3>Fresh & Healthy Kiosk</h3>
+              <p>Salads, smoothies, water, wraps, fruit, and low-sugar drinks.</p>
+              <p class="price">Sample: $5–$12</p>
+              <span class="tag">Healthy</span><span class="tag">Family Friendly</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <div class="food-img" aria-hidden="true">🍦</div>
+            <div class="food-body">
+              <h3>Family Dessert Stand</h3>
+              <p>Ice cream, pastries, allergy-labeled snacks, and kid-friendly treats.</p>
+              <p class="price">Sample: $3–$7</p>
+              <span class="tag">Kids</span><span class="tag">Dessert</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <h3>How Ordering Works</h3>
+      <div class="grid">
+        <article class="card"><h3>QR Ordering</h3><p>Visitors can scan QR codes at tables or signs to view menus and order food.</p></article>
+        <article class="card"><h3>Walk-Up Ordering</h3><p>People without phones, including seniors and children, can order directly at vendor windows.</p></article>
+        <article class="card"><h3>Accessible Menus</h3><p>Large-print menus, allergy labels, and audio menu options support inclusive access.</p></article>
+      </div>
+    </section>
+
+    <section id="markets" class="dark-section">
+      <span class="eyebrow">4. Market System</span>
+      <h2>Weekend Markets and Local Business Pop-Ups</h2>
+      <p class="lead">
+        A market program gives small businesses a low-barrier way to sell products, test ideas, and build visibility. It also gives visitors a reason to return to the plaza weekly.
+      </p>
+
+      <div class="grid">
+        <article class="market-card">
+          <h3>Saturday Food Market</h3>
+          <p>Rotating local restaurants, bakers, fruit vendors, and culturally diverse food stands.</p>
+        </article>
+        <article class="market-card">
+          <h3>Harlem Artist Market</h3>
+          <p>Local artists sell prints, crafts, jewelry, clothing, and handmade products.</p>
+        </article>
+        <article class="market-card">
+          <h3>Student Entrepreneur Booths</h3>
+          <p>Young entrepreneurs can showcase small businesses, school projects, and creative work.</p>
+        </article>
+        <article class="market-card">
+          <h3>Seasonal Community Market</h3>
+          <p>Holiday markets, summer festivals, book fairs, wellness days, and cultural events.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="financials">
+      <span class="eyebrow">5. Financial Management</span>
+      <h2>Budget and Revenue Strategy</h2>
+      <p class="lead">This section explains how the marketplace idea connects to your financial management class.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Proposed Budget Breakdown</caption>
+          <thead><tr><th>Component</th><th>Purpose</th><th>Estimated Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Green Infrastructure & Landscaping</td><td>Tree planting, rain gardens, shaded seating, environmental improvements</td><td>$3.2 million</td></tr>
+            <tr><td>Flexible Seating Systems</td><td>Movable chairs, modular benches, community tables</td><td>$850,000</td></tr>
+            <tr><td>Smart Lighting & Technology</td><td>Energy-efficient lighting, Wi-Fi stations, charging stations</td><td>$1.5 million</td></tr>
+            <tr><td>Accessibility Improvements</td><td>ADA pathways, tactile paving, wider walkways, multilingual signage</td><td>$1.1 million</td></tr>
+            <tr><td>Cultural Art Installations</td><td>Murals, public art, Harlem history displays</td><td>$700,000</td></tr>
+            <tr><td>Vendor Kiosks & Market Areas</td><td>Small business spaces, food vendors, weekend markets</td><td>$900,000</td></tr>
+            <tr><td>Performance & Community Spaces</td><td>Stage construction, event areas, cultural programming infrastructure</td><td>$1.4 million</td></tr>
+            <tr><td>Drainage & Permeable Pavement</td><td>Stormwater management and flood reduction systems</td><td>$2 million</td></tr>
+            <tr><td>Maintenance & Operations Setup</td><td>Landscaping equipment, sanitation support, maintenance preparation</td><td>$750,000</td></tr>
+            <tr><td>Community Outreach & Programming</td><td>Surveys, workshops, public events, outreach campaigns</td><td>$400,000</td></tr>
+            <tr><td>Contingency Funding</td><td>Emergency expenses and unexpected construction costs</td><td>$1.2 million</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight">
+        Estimated total cost: approximately $13.6–$14.2 million. These numbers are student planning estimates and should be labeled as proposed, not official.
+      </div>
+    </section>
+
+    <section id="graphs">
+      <span class="eyebrow">6. Visual Data</span>
+      <h2>Graphs for the Pitch</h2>
+      <p class="lead">These graphs make the website more professional and easier to understand for people with short attention spans.</p>
+
+      <div class="chart-card">
+        <h3>Budget Allocation by Category</h3>
+        <canvas id="budgetChart"></canvas>
+        <p class="chart-note">This chart uses the proposed budget categories from the table above.</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Possible Market Revenue Sources</h3>
+        <canvas id="revenueChart"></canvas>
+        <p class="chart-note">This is a planning projection. Actual revenue would depend on permits, vendor agreements, sponsorships, and city approval.</p>
+      </div>
+    </section>
+
+    <section id="investors" class="dark-section">
+      <span class="eyebrow">7. Investor Appeal</span>
+      <h2>Why Businesses and Investors Should Care</h2>
+      <div class="grid">
+        <article class="card"><h3>Foot Traffic</h3><p>Food and markets give people a reason to stay longer and return more often.</p></article>
+        <article class="card"><h3>Vendor Revenue</h3><p>Local vendors can create recurring economic activity through permits and pop-up sales.</p></article>
+        <article class="card"><h3>Sponsorship</h3><p>Businesses can sponsor Wi-Fi, events, market days, seating areas, or cultural programming.</p></article>
+        <article class="card"><h3>Community Goodwill</h3><p>Investing in Harlem public space shows commitment to culture, safety, and community development.</p></article>
+      </div>
+    </section>
+
+    <section id="accessibility">
+      <span class="eyebrow">8. Accessibility</span>
+      <h2>Designed for All Ages and Abilities</h2>
+      <div class="grid">
+        <article class="card"><h3>Blind-Friendly</h3><p>Screen-reader website, tactile paving, audio menus, and high-contrast signage.</p></article>
+        <article class="card"><h3>Senior-Friendly</h3><p>Benches with backs, shade, smooth walking paths, large-print menus, and quiet seating.</p></article>
+        <article class="card"><h3>Family-Friendly</h3><p>Stroller routes, kid-safe zones, affordable food, rest areas, and visible seating.</p></article>
+        <article class="card"><h3>Short Attention Span Friendly</h3><p>Cards, icons, sliders, graphs, short sections, and simple headings.</p></article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <span class="eyebrow">9. FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <details><summary>Is this a real official redevelopment plan?</summary><p>No. This is a student proposal website for presentation and financial management purposes.</p></details>
+      <details><summary>Why add food vendors?</summary><p>Food gives people a reason to stay in the plaza longer, supports small businesses, and creates possible revenue streams.</p></details>
+      <details><summary>How would food ordering work?</summary><p>Visitors could use QR codes, walk-up ordering, large-print menus, and audio menu options.</p></details>
+      <details><summary>How would markets help the community?</summary><p>Markets create opportunities for local entrepreneurs, artists, food vendors, students, and community organizations.</p></details>
+      <details><summary>How can investors make an impact?</summary><p>Investors or sponsors could support events, Wi-Fi, seating, lighting, food kiosks, markets, and cultural programming.</p></details>
+      <details><summary>How would the plaza remain accessible?</summary><p>The proposal includes ADA pathways, tactile paving, multilingual signs, senior seating, audio menus, and screen-reader friendly web design.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Montefiore Plaza Marketplace</strong></p>
+    <p>Created by Shamor Johnson and Mahnoor for a visual community redevelopment pitch.</p>
+  </footer>
+
+  <script>
+    const baRange = document.getElementById('baRange');
+    const baAfter = document.getElementById('baAfter');
+    const baDivider = document.getElementById('baDivider');
+    const baHandle = document.getElementById('baHandle');
+
+    function updateSlider(value) {
+      baAfter.style.clipPath = `inset(0 0 0 ${value}%)`;
+      baDivider.style.left = `${value}%`;
+      baHandle.style.left = `${value}%`;
+    }
+    baRange.addEventListener('input', event => updateSlider(event.target.value));
+    updateSlider(50);
+
+    Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.color = '#102033';
+
+    new Chart(document.getElementById('budgetChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Green Infrastructure', 'Flexible Seating', 'Lighting & Technology', 'Accessibility', 'Cultural Art', 'Vendors & Markets', 'Performance Spaces', 'Drainage', 'Maintenance', 'Outreach', 'Contingency'],
+        datasets: [{
+          label: 'Budget in Millions',
+          data: [3.2, 0.85, 1.5, 1.1, 0.7, 0.9, 1.4, 2.0, 0.75, 0.4, 1.2],
+          backgroundColor: ['#43aa8b', '#f9c74f', '#123c69', '#7b2cbf', '#f9844a', '#32b6a6', '#415a77', '#7fc8f8', '#ffb703', '#90be6d', '#f94144']
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    new Chart(document.getElementById('revenueChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Vendor Permits', 'Weekend Markets', 'Event Sponsorships', 'Food Kiosks', 'Grants/Partners'],
+        datasets: [{
+          label: 'Possible Annual Revenue Model in Thousands',
+          data: [72, 96, 100, 125, 150],
+          backgroundColor: ['#43aa8b', '#f9c74f', '#123c69', '#f9844a', '#7b2cbf']
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'Thousands of Dollars' } } }
+      }
+    });
+  </script>
+</body>
+</html>
